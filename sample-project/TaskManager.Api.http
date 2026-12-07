@@ -1,0 +1,6 @@
+@TaskManager.Api_HostAddress = http://localhost:5000
+
+### API health check
+
+GET {{TaskManager.Api_HostAddress}}/health
+Accept: application/json
