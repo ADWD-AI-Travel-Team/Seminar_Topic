@@ -1032,6 +1032,193 @@
 - **Rejected:** Claim a source-clean workspace or report that all local build artifacts were removed.
 - **Evidence:** Failed exact-path cleanup; final Git status; 3 passing smoke tests after relocation.
 
+### 2026-12-07 15:55:03 +07:00 — Begin updating the root README
+- **Tool:** Other (file inspection and PowerShell)
+- **Command/action:** Read `README.md`, `AGENTS.md`, `knowledge/SEMINAR_brief_and_rubric_EN.md`, `sample-project/README.md`, and `docs/plan.md`; run `git status --short --untracked-files=all`.
+- **Purpose:** Check the current README, seminar requirements, TaskManager setup, and workspace changes before editing the overview.
+- **Outcome:** Started; results to be recorded in a follow-up entry.
+- **Files changed:** `docs/AI-LOG.md`.
+- **Verification:** Not yet checked.
+- **Changed:** None.
+- **Rejected:** None.
+- **Evidence:** This pre-execution log entry.
+
+### 2026-12-07 time unavailable (+07:00) — Complete README and seminar context review
+- **Tool:** Other (file inspection and PowerShell)
+- **Command/action:** Read `README.md`, `AGENTS.md`, `knowledge/SEMINAR_brief_and_rubric_EN.md`, `sample-project/README.md`, and `docs/plan.md`; run `git status --short --untracked-files=all`.
+- **Purpose:** Review the existing overview, authoritative seminar constraints, current starter instructions, and working tree.
+- **Outcome:** The root README describes a Python two-task fixture and a planned Python measurement script; the current starter is ASP.NET Core with three agent task areas and .NET test commands. The plan document also retains the old Python/two-member design. Git status showed only `docs/AI-LOG.md` modified at inspection time.
+- **Files changed:** None by inspection; `docs/AI-LOG.md` had been modified by the prior pre-execution log entry.
+- **Verification:** Read all five files and observed the status command exit code 0.
+- **Changed:** Update only the root README as requested; preserve the research question and clearly distinguish current starter from measurement components not yet implemented.
+- **Rejected:** Retain the README's Python fixture and `python scripts/measure.py` instructions, which do not match the current project.
+- **Evidence:** Workspace `README.md`, `sample-project/README.md`, `docs/plan.md`, and PowerShell Git status output.
+
+### 2026-12-07 time unavailable (+07:00) — Verify designated benchmark commit
+- **Tool:** Git
+- **Command/action:** `git show -s --format="%H %s" 395642ebd08b9584c2c8fa0fea7c31768aeec991`
+- **Purpose:** Confirm the supplied baseline commit is available locally before documenting it.
+- **Outcome:** Exit code 0; commit exists locally with subject `chore: prepare TaskManager benchmark foundation`.
+- **Files changed:** None.
+- **Verification:** Git printed the exact full hash and commit subject.
+- **Changed:** None.
+- **Rejected:** None.
+- **Evidence:** Git show output for `395642ebd08b9584c2c8fa0fea7c31768aeec991`.
+
+### 2026-12-07 time unavailable (+07:00) — Prepare TaskManager overview update
+- **Tool:** Other (file edit)
+- **Command/action:** Replace root `README.md`'s Python fixture and planned Python script instructions with the current TaskManager benchmark starter, the supplied base commit, agent task split, and verified .NET run/test instructions.
+- **Purpose:** Make the repository overview reflect the current seminar project without claiming unimplemented measurement tooling or results.
+- **Outcome:** Started; edit result to be recorded in a follow-up entry.
+- **Files changed:** `README.md`.
+- **Verification:** Pending.
+- **Changed:** Retain the approved F5 research question and clearly state that measurement automation and official results must be added before benchmark runs.
+- **Rejected:** Present the old Python/two-task plan as the current implementation.
+- **Evidence:** Current starter setup in `sample-project/README.md`; verified base commit hash.
+
+### 2026-12-07 time unavailable (+07:00) — Replace outdated root README
+- **Tool:** Other (file edit)
+- **Command/action:** `apply_patch` deleted the previous 73-line `README.md` so it could be replaced in full.
+- **Purpose:** Remove obsolete Python fixture and two-agent instructions.
+- **Outcome:** Patch succeeded; the README was immediately recreated with the TaskManager overview.
+- **Files changed:** `README.md`.
+- **Verification:** Follow-up file read and diff check pending.
+- **Changed:** Used a full replacement because the previous document's experiment and run instructions did not match the current project.
+- **Rejected:** Retain outdated Python measurement instructions.
+- **Evidence:** Successful `apply_patch` result.
+
+### 2026-12-07 time unavailable (+07:00) — Add current TaskManager root README
+- **Tool:** Other (file edit)
+- **Command/action:** `apply_patch` added the updated `README.md` documenting the approved question, `BASE_COMMIT`, starter features, Agent A/B/C tasks, .NET setup/tests, and measurement status.
+- **Purpose:** Give the repository a current, truthful project and benchmark overview.
+- **Outcome:** Patch succeeded.
+- **Files changed:** `README.md`.
+- **Verification:** Follow-up file read and diff check pending.
+- **Changed:** Explicitly state that the smoke-test command is not a measurement command and make no official-results claim.
+- **Rejected:** Invent a measurement command, conflict-counting rule, or benchmark result.
+- **Evidence:** Successful `apply_patch` result; exact baseline commit verified with `git show`.
+
+### 2026-12-07 time unavailable (+07:00) — Verify updated overview
+- **Tool:** Other (file inspection and Git)
+- **Command/action:** Read `README.md`; run `git diff --check -- README.md docs/AI-LOG.md`.
+- **Purpose:** Verify the final documentation and check for whitespace errors.
+- **Outcome:** README content matches the current TaskManager starter and verified commit; `git diff --check` exited 0 with no whitespace errors.
+- **Files changed:** None.
+- **Verification:** Read the final README and observed successful diff check.
+- **Changed:** None.
+- **Rejected:** None.
+- **Evidence:** Updated `README.md`; PowerShell `git diff --check -- README.md docs/AI-LOG.md` output.
+
+### 2026-12-07 16:04:40 +07:00 — Begin revising the seminar plan
+- **Tool:** Other (file inspection and PowerShell)
+- **Command/action:** Read `docs/plan.md`, `README.md`, and `sample-project/README.md`; run `git status --short --untracked-files=all`.
+- **Purpose:** Replace the obsolete plan with the requested 4–5 day timeline and align it with the current TaskManager benchmark.
+- **Outcome:** Started; findings to be recorded in a follow-up entry.
+- **Files changed:** `docs/AI-LOG.md`.
+- **Verification:** Not yet checked.
+- **Changed:** Draft a five-day core schedule and retain the Dec 12–17 submission/red-team tasks.
+- **Rejected:** Carry forward the old Python fixture and two-task benchmark plan.
+- **Evidence:** This pre-execution log entry.
+
+### 2026-12-07 time unavailable (+07:00) — Review current plan and benchmark setup
+- **Tool:** Other (file inspection and PowerShell)
+- **Command/action:** Read `docs/plan.md`, `README.md`, and `sample-project/README.md`; run `git status --short --untracked-files=all`.
+- **Purpose:** Identify outdated plan content and current TaskManager facts before replacing the plan.
+- **Outcome:** The existing plan describes a Python/two-task study; the current root and sample READMEs describe the TaskManager fixture and three agent tasks. Git status showed `README.md` and `docs/AI-LOG.md` already modified before this plan update.
+- **Files changed:** None by inspection.
+- **Verification:** Read all three files; status command exited 0.
+- **Changed:** Plan to replace the old document completely, preserve the user-confirmed metrics and BASE_COMMIT, and make unresolved metric rules explicit.
+- **Rejected:** Assume operational measurement rules are already fully finalized from the metric names alone.
+- **Evidence:** `README.md`, `sample-project/README.md`, old `docs/plan.md`, PowerShell Git status.
+
+### 2026-12-07 time unavailable (+07:00) — Prepare five-day plan replacement
+- **Tool:** Other (file edit)
+- **Command/action:** Replace all contents of `docs/plan.md` with a five-day core schedule (Dec 7–11), then submission/vote and red-team follow-through (Dec 12–17).
+- **Purpose:** Shorten the working plan and align it to TaskManager, the three benchmark tasks, the four selected metric categories, and the designated base commit.
+- **Outcome:** Started; edit result to be recorded after replacement.
+- **Files changed:** `docs/plan.md`.
+- **Verification:** Pending.
+- **Changed:** Mark metric categories as selected while leaving exact start/stop and counting rules to be frozen during protocol day.
+- **Rejected:** Present the benchmark protocol as fully finalized when model/tool versions, prompts, merge order, and detailed metric rules are not yet documented.
+- **Evidence:** User-provided metric list, timeline, and base commit; current TaskManager README.
+
+### 2026-12-07 time unavailable (+07:00) — Replace the old seminar plan
+- **Tool:** Other (file edit)
+- **Command/action:** `apply_patch` replaced all contents of `docs/plan.md` with the TaskManager benchmark plan.
+- **Purpose:** Remove the obsolete Python/two-task plan and add a realistic five-day core schedule plus submission follow-through.
+- **Outcome:** Patch succeeded.
+- **Files changed:** `docs/plan.md`.
+- **Verification:** Final file read and `git diff --check` pending.
+- **Changed:** Captured the four user-selected metric categories while marking their exact operational rules as protocol decisions to freeze on 07/12.
+- **Rejected:** Claim the metric names alone fully define a reproducible benchmark protocol.
+- **Evidence:** Successful `apply_patch` result.
+
+### 2026-12-07 time unavailable (+07:00) — Verify revised seminar plan
+- **Tool:** Other (file inspection and Git)
+- **Command/action:** Read `docs/plan.md`; run `git diff --check -- docs/plan.md docs/AI-LOG.md README.md`.
+- **Purpose:** Confirm the replacement plan covers the current project, five-day schedule, selected metrics, and remaining protocol decisions; check whitespace.
+- **Outcome:** Plan readback matches the requested TaskManager scope and five-day schedule. `git diff --check` exited 0; Git warned that `docs/plan.md` LF will be converted to CRLF on a future touch.
+- **Files changed:** None.
+- **Verification:** Read the final plan and observed successful diff check with only the line-ending warning.
+- **Changed:** None.
+- **Rejected:** None.
+- **Evidence:** Updated `docs/plan.md`; PowerShell `git diff --check -- docs/plan.md docs/AI-LOG.md README.md` output.
+
+### 2026-12-07 16:08:53 +07:00 — Begin shifting the schedule to start tomorrow
+- **Tool:** Other (file inspection)
+- **Command/action:** Read `docs/plan.md` before changing its dates.
+- **Purpose:** Shift the five-day core schedule to begin on 08/12 while preserving the fixed 13/12 vote cutoff and 17/12 final deadline.
+- **Outcome:** Started; read result to be recorded in a follow-up entry.
+- **Files changed:** `docs/AI-LOG.md`.
+- **Verification:** Not yet checked.
+- **Changed:** Keep 08–12/12 as the five-day work period and move final packaging/vote preparation to 13/12.
+- **Rejected:** Shift fixed course deadlines or imply the 13/12 vote cutoff has moved.
+- **Evidence:** This pre-execution log entry.
+
+### 2026-12-07 time unavailable (+07:00) — Review dates before rescheduling
+- **Tool:** Other (file inspection)
+- **Command/action:** Read `docs/plan.md`.
+- **Purpose:** Locate all schedule dates and protocol-day references that must move.
+- **Outcome:** The five-day schedule currently starts 07/12 and ends 11/12; packaging is on 12/12; vote cutoff and final deadline are 13/12 and 17/12.
+- **Files changed:** None.
+- **Verification:** Read the complete current plan.
+- **Changed:** Move the five-day work period to 08–12/12 and reserve 13/12 for final packaging and the vote cutoff.
+- **Rejected:** Move fixed course deadlines.
+- **Evidence:** Current `docs/plan.md`.
+
+### 2026-12-07 time unavailable (+07:00) — Prepare schedule date update
+- **Tool:** Other (file edit)
+- **Command/action:** Update the protocol deadline, all five schedule rows, and packaging row in `docs/plan.md` to start 08/12.
+- **Purpose:** Honor the user's request to begin work tomorrow without changing seminar deadlines.
+- **Outcome:** Started; edit result to be recorded after the patch.
+- **Files changed:** `docs/plan.md`.
+- **Verification:** Pending.
+- **Changed:** Place analysis/report draft on 12/12 and final polish/vote prep on 13/12 to fit the five-day period.
+- **Rejected:** Keep the former 07/12 start or shift the 13/12 voting deadline.
+- **Evidence:** User request and current plan.
+
+### 2026-12-07 time unavailable (+07:00) — Shift plan start to 08/12
+- **Tool:** Other (file edit)
+- **Command/action:** `apply_patch` changed the five-day schedule to 08–12/12, moved protocol freeze to 08/12, and moved final packaging/vote preparation to 13/12.
+- **Purpose:** Make the plan start tomorrow while retaining the fixed vote and final submission dates.
+- **Outcome:** Patch succeeded.
+- **Files changed:** `docs/plan.md`.
+- **Verification:** Final plan readback and `git diff --check` pending.
+- **Changed:** Day 5 now contains analysis/report draft; packaging and vote preparation are scheduled on 13/12.
+- **Rejected:** Shift the seminar's 13/12 and 17/12 deadlines.
+- **Evidence:** Successful `apply_patch` result.
+
+### 2026-12-07 time unavailable (+07:00) — Verify shifted schedule
+- **Tool:** Other (file inspection and Git)
+- **Command/action:** Read `docs/plan.md`; run `git diff --check -- docs/plan.md docs/AI-LOG.md`.
+- **Purpose:** Verify the new start date, five-day schedule, unchanged hard deadlines, and whitespace.
+- **Outcome:** Plan now starts 08/12 and runs through 12/12; finalization/vote remains 13/12 and submission deadline remains 17/12. `git diff --check` exited 0; Git emitted only the LF-to-CRLF conversion warning.
+- **Files changed:** None.
+- **Verification:** Read the final plan and observed successful diff check.
+- **Changed:** None.
+- **Rejected:** None.
+- **Evidence:** Updated `docs/plan.md`; PowerShell `git diff --check -- docs/plan.md docs/AI-LOG.md` output.
+
 ### 2026-12-07 time unavailable (+07:00) — Read bounded clean summary
 - **Tool:** workspace tool (view)
 - **Command/action:** Read lines 524–526 of the saved `dotnet clean` output.

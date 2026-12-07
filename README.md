@@ -1,72 +1,111 @@
 # F5 — Several Agents in Parallel with Git Worktrees
 
-CSC13114 · 23KTPM1 · Seminar research plan
+CSC13114 · 23KTPM1 · Seminar study
 
-This repository currently contains the study design and [team plan](plan.md). The demo, measurement script, and results are planned deliverables.
+This repository uses a small ASP.NET Core TaskManager API as the shared
+fixture for a controlled comparison of sequential and parallel AI coding
+agents. The study measures completion time and the cost of conflicts and
+integration; it must report measured results, not assumed benefits.
 
 ## Research question
 
-How does scheduling two coding-agent tasks concurrently instead of sequentially affect time to a tested integration (seconds) and the number of conflicted files per run, when both schedules use separate Git worktrees?
+> Does running multiple AI coding agents in parallel using Git Worktrees
+> reduce development time compared with running the same agents
+> sequentially, and what is the cost in merge conflicts and integration
+> effort?
 
-A linked worktree gives each agent its own checkout and index while sharing the underlying repository. Start each agent on its own branch. Changes that overlap in the final merge can still produce a conflict. [Git worktree documentation](https://git-scm.com/docs/git-worktree) · [Git merge documentation](https://git-scm.com/docs/git-merge)
+## Benchmark base commit
 
-### Try the Git workflow
+The team-designated starting snapshot for benchmark runs is:
 
-In a scratch repository with an initial commit and two unused sibling paths, run:
-
-```sh
-git worktree add -b demo-agent-a ../f5-agent-a HEAD
-git worktree add -b demo-agent-b ../f5-agent-b HEAD
-git worktree list
+```text
+BASE_COMMIT=395642ebd08b9584c2c8fa0fea7c31768aeec991
 ```
 
-Open two separate coding-agent sessions and point each session at its assigned directory, `../f5-agent-a` or `../f5-agent-b`. Give each session its own task and start both before either finishes. Review and commit each change in its worktree, then integrate the branches from the original checkout. Practice once with edits to different files and once with different edits to the same line. If Git stops during a merge, list unmerged paths before resolving them. [Git worktree documentation](https://git-scm.com/docs/git-worktree) · [Git diff documentation](https://git-scm.com/docs/git-diff)
+Start every run and all task worktrees from this exact commit. Use the same
+snapshot, agent prompts, task acceptance criteria, agent/model configuration,
+integration procedure, merge order, and tests in both conditions. To isolate
+scheduling, use the same worktree isolation in both: run tasks one at a time
+for the sequential baseline, and concurrently for the parallel condition.
+Record any approved deviation and its effect on comparability.
 
-```sh
-git merge --no-ff --no-edit demo-agent-a
-git merge --no-ff --no-edit demo-agent-b
-git diff --name-only --diff-filter=U
-```
+## TaskManager fixture
 
-If a merge has conflicts, edit the affected files, stage the resolutions with `git add`, then run `git merge --continue`. Once both worktrees are clean, run `git worktree remove ../f5-agent-a` and `git worktree remove ../f5-agent-b`. [Git merge documentation](https://git-scm.com/docs/git-merge) · [Git worktree documentation](https://git-scm.com/docs/git-worktree)
+The starter provides shared infrastructure only; the feature tasks below
+are intentionally left for the agents.
 
-## Experiment design
+- ASP.NET Core Web API with controller routing.
+- SQLite configuration and an EF Core `TaskManagerDbContext`.
+- Automatic database creation with `EnsureCreated`.
+- Problem Details error handling and OpenAPI in Development.
+- `GET /health` as the starter endpoint.
+- Infrastructure smoke tests in `tests/TaskManager.Api.Tests/`.
 
-Use a small local Python HTTP API with two feature requests, such as `GET /health` and `GET /version`. Prepare two scenarios. In the first, the tasks touch separate modules. In the second, both edit the same route registry block. Run both schedules on each scenario so the comparison within a scenario varies only the schedule.
+### Agent tasks
 
-| Schedule | Task execution | Integration |
-| --- | --- | --- |
-| Baseline | Run A in worktree A, then B in worktree B. | After both finish, merge A then B and run the integration tests. |
-| Treatment | Start A and B together in their own worktrees and wait for both. | After both finish, merge A then B and run the same integration tests. |
-
-Start both branches from the same fixture commit within each scenario. For each paired run, use the same machine, Git/Python versions, agent inputs and recorded outputs, initial repository state, Git settings, merge order, resolution procedure, and tests. Task B starts from the fixture in both schedules. Disable Git `rerere` in benchmark copies so prior runs cannot automatically resolve later conflicts.
-
-Capture five independent pairs of coding-agent sessions per scenario. Save each pair's prompts, raw outputs, task durations, and verified patches. For each pair, replay the same patches and recorded durations under both schedules in fresh benchmark copies. Alternate which schedule runs first across pairs. The replay executes real Git merges and tests locally without a model key. The timed replay estimates the scheduling effect from the recorded durations. Its timing cannot capture changes in agent latency, rate limits, or resource contention during live concurrent execution.
-
-| Metric | Definition |
+| Agent | Assigned task |
 | --- | --- |
-| Time to tested integration (s) | Elapsed time from the start of worktree setup through replay, merges, conflict resolution, and passing integration tests. |
-| Merge conflicts (files/run) | Sum of distinct unmerged paths within each merge attempt, sampled immediately before resolution with `git diff --name-only --diff-filter=U`. Record merge exits and count attempts with conflicts as well. |
-| Conflict resolution time (s) | Time from detection through completion of the expected merge resolution. Log test failures and unexpected merge errors with their stage and treat affected runs as failed. |
+| A | Users CRUD |
+| B | Products CRUD |
+| C | Tasks CRUD and status filtering |
 
-Report the median and min–max for each scenario and schedule, plus the median and min–max of paired differences (parallel minus sequential). Record all attempts, including failures, and state how many pairs contribute to each summary. Check that the integrated routes work after every merge sequence. With the same input patches and merge order, matching conflict counts across schedules are a reasonable hypothesis to test.
+Define and freeze equivalent task instructions and acceptance criteria before
+official runs. Keep each agent in its own worktree when running in parallel;
+never let agents write to the same working directory concurrently. Select and
+document a deterministic integration order before collecting results.
 
-## Reproduce the measurement once implemented
+## Prerequisites
 
-Install Git and Python 3. The recorded benchmark environment will identify the tested versions. Replace `OWNER/REPO` with the public GitHub repository path.
+- Git with Git Worktree support.
+- .NET 10 SDK.
 
-```sh
-git clone https://github.com/OWNER/REPO.git
-cd REPO
-python scripts/measure.py
+## Clone, test, and run the starter
+
+Clone the repository, then check out the designated base commit in that clean
+clone:
+
+```powershell
+git clone <repository-url> Seminar_Topic
+Set-Location Seminar_Topic
+git switch --detach 395642ebd08b9584c2c8fa0fea7c31768aeec991
+dotnet test tests/TaskManager.Api.Tests/TaskManager.Api.Tests.csproj
+dotnet run --project sample-project --urls http://localhost:5000
 ```
 
-The planned command will print summary statistics and write a new directory under `results/` for each invocation. Raw logs will include input identifiers, timings, merge exit codes, conflicted paths, and test output. The repository will include the fixture, verification tests, and replay records so a fresh clone can run the measurement without `knowledge/` or access to a model account.
+The API listens at `http://localhost:5000`; its starter endpoint is
+`GET /health`. OpenAPI JSON is available at `/openapi/v1.json` in the
+Development environment. The SQLite database file is created under the
+application content root.
 
-## Official references
+The test host uses a separate in-memory SQLite connection and checks API
+startup/database connectivity, the OpenAPI health route, and Problem Details
+for an unknown route. These are fixture smoke tests, not tests for the agents'
+resource implementations.
 
-Consulted on 2026-12-07. Record the actual tool versions and cite official documentation or release notes for any release date, support status, or API claims used in the report.
+## Measurement and results
 
-- Creating, listing, and removing linked checkouts. [Git worktree documentation](https://git-scm.com/docs/git-worktree)
-- Merge conflict detection and resolution. [Git merge documentation](https://git-scm.com/docs/git-merge)
-- Selecting unmerged paths with `--diff-filter=U`. [Git diff documentation](https://git-scm.com/docs/git-diff)
+The two conditions should differ only in task scheduling:
+
+| Condition | Task execution |
+| --- | --- |
+| Baseline | The same agent tasks run sequentially in separate worktrees. |
+| Parallel | The same agent tasks run concurrently, each in its own worktree. |
+
+Before official runs, define the start and finish events for total completion
+time, the counting rule for merge conflicts, and the start and end events for
+integration effort. Report units, all attempts (including failures), median,
+and spread; retain raw logs and environment/configuration metadata under
+`results/`.
+
+The `dotnet test` command above verifies the starter only; it is not the
+benchmark measurement command. A reproducible measurement command and raw
+run artifacts must be provided before reporting official results. No
+benchmark results are claimed by this README.
+
+## Known limitations
+
+The starter has no Users, Products, or Tasks implementation, authentication,
+authorization, or seed data. It uses `EnsureCreated` to keep the fixture
+simple; this is not a production migration strategy. The task acceptance
+criteria, conflict-counting rule, and measurement runner must be finalized
+before official data collection.
